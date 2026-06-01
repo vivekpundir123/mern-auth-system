@@ -8,7 +8,7 @@ const registerUser = async (req, res) => {
 
     try {
 
-        const { name, email, password } = req.body;
+        const { name, email, password,role } = req.body;
 
         const existingUser = await User.findOne({ email });
 
@@ -23,7 +23,8 @@ const registerUser = async (req, res) => {
         const user = new User({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            role
         })
 
         await user.save();
@@ -67,12 +68,14 @@ const loginUser = async (req, res) => {
         if (isMatched) {
 
         const token =  jwt.sign(
-            {id: user._id},
+            {id: user._id,
+                role:user.role
+            },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         )
 
-
+            
             return res.status(200).json({
                 success: true,
                 message: "Login Successful",
@@ -107,7 +110,7 @@ const getProfile = async(req , res)=>{
     res.status(200).json({
         success: true,
         message:"welcome users...........",
-        user: req.user
+        user: userData
     })
 }
 

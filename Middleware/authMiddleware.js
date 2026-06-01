@@ -1,33 +1,42 @@
-const jwt = require("jsonwebtoken")
+const jwt = require("jsonwebtoken");
 
-const verifyToken =  async(req , res , next)=>{
-    try {
-        //fetch token
-         const token = req.headers.authorization;
+const verifyToken = async (req, res, next) => {
+   try {
 
-         //token check
-         if(!token){
-                return res.status(401).json({
-                success: false,
-                message: "Token Missing"
-            });
-         }
-         //verfy token
-         const decode = jwt.verify(token , process.env.JWT_SECRET)
+      const token = req.headers.authorization;
 
-         req.user = decode
+      if (!token) {
+         return res.status(401).json({
+            success: false,
+            message: "Token Missing"
+         });
+      }
 
-         next()
-        
-    } catch (error) {
+      if (!token.startsWith("Bearer ")) {
+         return res.status(401).json({
+            success: false,
+            message: "Invalid Token Format"
+         });
+      }
 
-        return res.status(401).json({
-        success: false,
-        message: "Invalid Token"
-    });
-        
-    }
+      const actualToken = token.split(" ")[1];
 
-}
+      const decoded = jwt.verify(
+         actualToken,
+         process.env.JWT_SECRET
+      );
 
-module.exports = verifyToken
+      req.user = decoded;
+
+      next();
+
+   } catch (error) {
+
+      return res.status(401).json({
+         success: false,
+         message: "Invalid Token"
+      });
+   }
+};
+
+module.exports = verifyToken;

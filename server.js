@@ -3,7 +3,10 @@ require("dotenv").config();
 
 const connectDB = require("./config/db.js");
 
-const userRoutes = require("./routes/UsersRoutes.js");
+const userRoutes = require("./routes/userRoutes.js");
+const articleRoutes = require("./routes/articleRoutes.js")
+const adminRoutes = require("./routes/adminRoutes.js")
+const commentsRoutes = require("./routes/commentsRoutes.js")
 
 const app = express();
 
@@ -18,7 +21,13 @@ app.get("/", (req, res) => {
 });
 
 // User Routes
-app.use("/api/users", userRoutes);
+app.use("/api/users",userRoutes);
+
+app.use("/api/articles",articleRoutes)
+
+app.use("/api/admin",adminRoutes)
+
+app.use("/api/comments",commentsRoutes)
 
 app.listen(PORT, () => {
     console.log(`Server Started on Port ${PORT}`);

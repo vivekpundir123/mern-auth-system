@@ -14,7 +14,12 @@ const userSchema = new  mongoose.Schema({
         type: String,
         required: true
     },
-})
+    role:{
+        type:String,
+        enum:["admin","teacher","student"],
+        default:"students"
+    }
+},{timestamps:true})
 
 const User = mongoose.model("User", userSchema);
 
